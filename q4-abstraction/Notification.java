@@ -1,0 +1,29 @@
+/*
+ * Name: Evans Otoo
+ * Student ID: 22470962
+ * Course: DCIT 201 - Assignment 1 (Question 3: Abstraction)
+ */
+public abstract class Notification {
+    private final String recipient;
+    private final String message;
+
+    public Notification(String recipient, String message) {
+        this.recipient = recipient;
+        this.message = message;
+    }
+
+    public String getRecipient() { return recipient; }
+    public String getMessage() { return message; }
+
+    public abstract String getChannel();
+    public abstract boolean isValidRecipient();
+    public abstract double getCost();
+
+    public final String send() {
+        if (!isValidRecipient()) {
+            return "FAILED: invalid " + getChannel() + " recipient: " + recipient;
+        }
+        String preview = message.length() > 30 ? message.substring(0, 30) + "..." : message;
+        return String.format("%s to %s: %s (GHS %.2f)", getChannel(), recipient, preview, getCost());
+    }
+}
