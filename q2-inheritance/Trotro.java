@@ -1,0 +1,23 @@
+/*
+ * Name: Evans Otoo
+ * Student ID: 22470962
+ * Course: DCIT 201 - Assignment 1 (Question 2:Inheritance)
+ */
+public class Trotro extends Vehicle {
+    private final String route;
+
+    public Trotro(String reg, int capacity, double baseFare, String route) {
+        super(reg, capacity, baseFare);
+        this.route = route;
+    }
+
+    @Override
+    public double calculateFare(double km) {
+        return baseFare + 0.80 * km;
+    }
+
+    @Override
+    public String getDetails() {
+        return super.getDetails() + " | Route: " + route;
+    }
+}
